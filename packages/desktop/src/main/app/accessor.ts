@@ -9,6 +9,7 @@ import type { AppEnvironment } from './env'
 import type AppPaths from './paths'
 import type EditorWindow from '../windows/editor'
 import { SessionHost } from '../applicationState/sessionHost'
+import { registerSshFeature } from '../ssh'
 
 class Accessor {
   public env: AppEnvironment
@@ -37,6 +38,10 @@ class Accessor {
     this.menu = new AppMenu(this.preferences, this.keybindings, userDataPath)
     this.windowManager = new WindowManager(this.menu, this.preferences)
     this.sessionHost = new SessionHost(this)
+    registerSshFeature({
+      userDataPath,
+      getEditorForWebContents: (sender) => this.windowManager.getEditorForWebContents(sender)
+    })
     this.windowManager.on('fileChanged', (windowId, change) => {
       const editor = this.windowManager.get(windowId) as EditorWindow | undefined
       const host = this.sessionHost

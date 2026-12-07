@@ -12,6 +12,11 @@ overrides:
   # Electron 45 needs an ABI mapping newer than rebuild's locked dependency.
   '@electron/rebuild>node-abi': '4.40.0'
 
+# ssh2 only uses cpu-features to tune cipher order; skipping it avoids another
+# native module that electron-rebuild would have to compile for Electron.
+ignoredOptionalDependencies:
+  - cpu-features
+
 allowBuilds:
   ced: true
   electron-winstaller: true

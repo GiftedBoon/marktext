@@ -9,6 +9,16 @@
       class="sidebar-header"
     >
       <span class="sidebar-title">{{ t('sideBar.icons.files') }}</span>
+      <icon-tooltip :content="t('sideBar.remote.title')">
+        <button
+          type="button"
+          class="plain-button remote-button"
+          :aria-label="t('sideBar.remote.title')"
+          @click="openRemote"
+        >
+          <Connection aria-hidden="true" />
+        </button>
+      </icon-tooltip>
       <icon-tooltip :content="t('sideBar.icons.search')">
         <button
           ref="searchButton"
@@ -28,6 +38,10 @@
       />
       <side-bar-search
         v-else-if="rightColumn === 'search'"
+        @back="returnToFiles"
+      />
+      <side-bar-remote
+        v-else-if="rightColumn === 'remote'"
         @back="returnToFiles"
       />
     </div>
@@ -66,10 +80,11 @@ import { useLayoutStore } from '@/store/layout'
 import { useProjectStore } from '@/store/project'
 import { useEditorStore } from '@/store/editor'
 
-import { Search, Setting, Plus } from '@element-plus/icons-vue'
+import { Connection, Search, Setting, Plus } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
 import Tree from './tree.vue'
 import SideBarSearch from './search.vue'
+import SideBarRemote from './remote/index.vue'
 import IconTooltip from '@/components/iconTooltip/index.vue'
 import { storeToRefs } from 'pinia'
 
@@ -140,6 +155,10 @@ onMounted(() => {
 
 const openSearch = (): void => {
   layoutStore.SET_LAYOUT({ rightColumn: 'search' })
+}
+
+const openRemote = (): void => {
+  layoutStore.SET_LAYOUT({ rightColumn: 'remote' })
 }
 
 const returnToFiles = (restoreFocus = true): void => {

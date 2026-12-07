@@ -68,7 +68,7 @@ const layout = (value: unknown): WindowLayoutState => {
   if (object(value.sidebar)) {
     const sidebar = value.sidebar
     if (typeof sidebar.visible === 'boolean') result.sidebar.visible = sidebar.visible
-    if (sidebar.activeView === 'files' || sidebar.activeView === 'search')
+    if (sidebar.activeView === 'files' || sidebar.activeView === 'search' || sidebar.activeView === 'remote')
       result.sidebar.activeView = sidebar.activeView
     if (finite(sidebar.preferredWidthPx))
       result.sidebar.preferredWidthPx = Math.max(220, sidebar.preferredWidthPx)
