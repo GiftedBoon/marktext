@@ -8,6 +8,18 @@ import type { IKeyboardLayoutInfo, IKeyboardMapping } from 'native-keymap'
 import type { TabOptions, SidebarOpenOptions, PageOptions, ExportType, SerializedStat, LineEnding, FileChangeDetail, PandocExportPayload } from './files'
 import type { MenuTemplate, MenuPopupPosition } from './menu'
 import type { PandocCommandInfo } from './pandoc'
+import type {
+  SshConfigHost,
+  SshConfigImportResult,
+  SshBookmarkInput,
+  SshConfigSnapshot,
+  SshConnectResult,
+  SshConnectionStatus,
+  SshOneTimeSecrets,
+  SshRemoteEntry,
+  SshResult,
+  SshServerInput
+} from './ssh'
 
 export interface SaveDialogRequest {
   title?: string
@@ -98,6 +110,23 @@ export interface IpcInvokeChannels extends StateIpcInvokeChannels {
   'mt::spellchecker-switch-language': { args: [language: string]; ret: void }
   'mt::uploader::upload': { args: [req: unknown]; ret: unknown }
   'mt::win::is-fullscreen': { args: []; ret: boolean }
+  'mt::ssh::get-config': { args: []; ret: SshConfigSnapshot }
+  'mt::ssh::save-server': { args: [input: SshServerInput]; ret: SshResult<SshConfigSnapshot> }
+  'mt::ssh::delete-server': { args: [serverId: string]; ret: SshResult<SshConfigSnapshot> }
+  'mt::ssh::save-bookmark': { args: [input: SshBookmarkInput]; ret: SshResult<SshConfigSnapshot> }
+  'mt::ssh::delete-bookmark': { args: [bookmarkId: string]; ret: SshResult<SshConfigSnapshot> }
+  'mt::ssh::connect': {
+    args: [serverId: string, secrets?: SshOneTimeSecrets]
+    ret: SshResult<SshConnectResult>
+  }
+  'mt::ssh::disconnect': { args: [serverId: string]; ret: void }
+  'mt::ssh::connected-servers': { args: []; ret: string[] }
+  'mt::ssh::list-directory': { args: [serverId: string, path: string]; ret: SshResult<SshRemoteEntry[]> }
+  // Downloads the file to its local working copy and opens it in the sender's window.
+  'mt::ssh::open-file': { args: [serverId: string, path: string]; ret: SshResult<void> }
+  'mt::ssh::choose-private-key': { args: []; ret: string | null }
+  'mt::ssh::list-config-hosts': { args: []; ret: SshResult<SshConfigHost[]> }
+  'mt::ssh::import-config-host': { args: [alias: string]; ret: SshResult<SshConfigImportResult> }
   'mt::win::is-maximized': { args: []; ret: boolean }
   // Main derives the BrowserWindow via BrowserWindow.fromWebContents(e.sender);
   // no need to pass windowId. Payload is the editor+project+layout snapshot.
@@ -245,6 +274,8 @@ export interface IpcMainEventChannels extends StateIpcMainEvents {
   'mt::rg::error': [payload: unknown]
   'mt::rg::match': [payload: unknown]
   'mt::rg::progress': [payload: unknown]
+  'mt::ssh::status-changed': [serverId: string, status: SshConnectionStatus]
+  'mt::ssh::config-changed': [snapshot: SshConfigSnapshot]
   'mt::screenshot-captured': [filePath: string]
   'mt::set-line-ending': [lineEnding: LineEnding]
   'mt::set-view-layout': [layout: unknown]

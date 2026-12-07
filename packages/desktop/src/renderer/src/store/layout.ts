@@ -2,7 +2,7 @@ import { computed, ref, watch, onScopeDispose } from 'vue'
 import { defineStore } from 'pinia'
 import bus from '../bus'
 import { usePreferencesStore } from './preferences'
-import type { WindowLayoutState } from '@shared/types/applicationState'
+import type { SidebarView, WindowLayoutState } from '@shared/types/applicationState'
 import { createDefaultLayout } from '@shared/applicationState/defaults'
 
 interface LayoutPartial {
@@ -13,6 +13,10 @@ interface LayoutPartial {
 }
 
 const defaultLayout = createDefaultLayout()
+const SIDEBAR_VIEWS: readonly SidebarView[] = ['files', 'search', 'remote']
+
+const toSidebarView = (value: string): SidebarView =>
+  SIDEBAR_VIEWS.find((view) => view === value) ?? 'files'
 
 const normalizeSideBarWidth = (width: unknown): number => {
   const numericWidth = Number(width)
@@ -31,7 +35,7 @@ export const useLayoutStore = defineStore('layout', () => {
   const openedFilesHeight = ref(defaultLayout.sidebar.openedFiles.preferredHeightPx)
   let changed: (() => void) | undefined
   const showToc = outlineVisible
-  const rightColumn = ref(defaultLayout.sidebar.activeView)
+  const rightColumn = ref<SidebarView>(defaultLayout.sidebar.activeView)
   const showSideBar = ref(defaultLayout.sidebar.visible)
   const showTabBar = ref(defaultLayout.tabBar.visible)
   const sideBarWidth = ref(defaultLayout.sidebar.preferredWidthPx)
@@ -53,7 +57,7 @@ export const useLayoutStore = defineStore('layout', () => {
     layout: LayoutPartial
   ): void {
     if (layout.rightColumn !== undefined)
-      rightColumn.value = layout.rightColumn === 'search' ? 'search' : 'files'
+      rightColumn.value = toSidebarView(layout.rightColumn)
     if (layout.showSideBar !== undefined) showSideBar.value = !!layout.showSideBar
     if (layout.showTabBar !== undefined) showTabBar.value = !!layout.showTabBar
     if (layout.sideBarWidth !== undefined)

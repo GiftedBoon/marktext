@@ -49,11 +49,13 @@ export interface WindowGeometryState {
   displayId: string | null
 }
 
+export type SidebarView = 'files' | 'search' | 'remote'
+
 /** Preferred window layout, before viewport clamps or temporary mode overrides. */
 export interface WindowLayoutState {
   sidebar: {
     visible: boolean
-    activeView: 'files' | 'search'
+    activeView: SidebarView
     // Remembered CSS-pixel width, including while the sidebar is hidden.
     preferredWidthPx: number
     openedFiles: { expanded: boolean; preferredHeightPx: number }
