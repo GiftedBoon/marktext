@@ -401,7 +401,7 @@
         "listFailed": "Nie można wyświetlić zawartości {path}: {reason}",
         "noEditor": "Brak dostępnego okna edytora, w którym można otworzyć plik.",
         "connectionCanceled": "Połączenie zostało anulowane, ponieważ zmieniły się ustawienia serwera.",
-        "notMarkdown": "Można otwierać tylko pliki Markdown.",
+        "notMarkdown": "Ten typ pliku nie jest obsługiwany.",
         "sshConfigFailed": "Nie można odczytać ~/.ssh/config: {reason}"
       }
     }
@@ -1160,5 +1160,54 @@
     "viewImage": "Pokaż obraz",
     "copyLink": "Kopiuj adres linku",
     "resumed": "Tryb edycji jest włączony. Autozapis został wznowiony."
+  },
+  "csvEditor": {
+    "delimiter": "Separator",
+    "delimiters": {
+      "comma": "Przecinek (,)",
+      "semicolon": "Średnik (;)",
+      "tab": "Tabulator",
+      "pipe": "Kreska pionowa (|)"
+    },
+    "firstRowHeader": "Wiersz nagłówka",
+    "filterPlaceholder": "Filtruj wiersze...",
+    "addRow": "Wiersz",
+    "addColumn": "Kolumna",
+    "applySort": "Zastosuj sortowanie",
+    "clearSort": "Wyczyść sortowanie",
+    "undo": "Cofnij",
+    "redo": "Ponów",
+    "rowsAndCols": "{rows} wierszy, {cols} kolumn",
+    "filteredRows": "{visible} / {total} wierszy",
+    "emptyTitle": "Ten plik CSV jest pusty.",
+    "emptyReadOnly": "Ten plik CSV jest pusty (tylko do odczytu).",
+    "createTable": "Utwórz tabelę 3×3",
+    "formulaPlaceholder": "Wartość komórki",
+    "readOnlyBadge": "Tylko do odczytu",
+    "tableCaption": "Tabela CSV: {name}",
+    "sortAnnouncement": "Posortowano według {column}, {direction}, {count} wierszy",
+    "sortAscending": "rosnąco",
+    "sortDescending": "malejąco",
+    "newColumnName": "Kolumna {index}",
+    "contextMenu": {
+      "copyCell": "Kopiuj komórkę",
+      "insertRowAbove": "Wstaw wiersz powyżej",
+      "insertRowBelow": "Wstaw wiersz poniżej",
+      "duplicateRow": "Duplikuj wiersz",
+      "deleteRow": "Usuń wiersz",
+      "insertColumnLeft": "Wstaw kolumnę po lewej",
+      "insertColumnRight": "Wstaw kolumnę po prawej",
+      "renameColumn": "Zmień nazwę kolumny",
+      "deleteColumn": "Usuń kolumnę",
+      "sortAsc": "Sortuj A → Z",
+      "sortDesc": "Sortuj Z → A",
+      "clearSort": "Wyczyść sortowanie"
+    }
+  },
+  "codeEditor": {
+    "readOnlyBadge": "Tylko do odczytu",
+    "wordWrap": "Zawijanie wierszy",
+    "cursorPosition": "W. {line}, Kol. {col}",
+    "lineCount": "{count} wierszy"
   }
 }

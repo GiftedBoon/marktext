@@ -401,7 +401,7 @@
         "listFailed": "{path} の一覧を取得できません: {reason}",
         "noEditor": "ファイルを開けるエディターウィンドウがありません。",
         "connectionCanceled": "サーバー設定が変更されたため、接続はキャンセルされました。",
-        "notMarkdown": "開けるのは Markdown ファイルのみです。",
+        "notMarkdown": "このファイル形式には対応していません。",
         "sshConfigFailed": "~/.ssh/config を読み込めません: {reason}"
       }
     }
@@ -1160,5 +1160,54 @@
     "viewImage": "画像を表示",
     "copyLink": "リンクのアドレスをコピー",
     "resumed": "編集モードになりました。自動保存を再開しました。"
+  },
+  "csvEditor": {
+    "delimiter": "区切り文字",
+    "delimiters": {
+      "comma": "カンマ (,)",
+      "semicolon": "セミコロン (;)",
+      "tab": "タブ",
+      "pipe": "パイプ (|)"
+    },
+    "firstRowHeader": "先頭行をヘッダーにする",
+    "filterPlaceholder": "行を絞り込み...",
+    "addRow": "行を追加",
+    "addColumn": "列を追加",
+    "applySort": "並び替えを反映",
+    "clearSort": "並び替えを解除",
+    "undo": "元に戻す",
+    "redo": "やり直す",
+    "rowsAndCols": "{rows} 行、{cols} 列",
+    "filteredRows": "{visible} / {total} 行",
+    "emptyTitle": "この CSV ファイルは空です。",
+    "emptyReadOnly": "この CSV ファイルは空です（読み取り専用）。",
+    "createTable": "3×3 テーブルを作成",
+    "formulaPlaceholder": "セルの値",
+    "readOnlyBadge": "読み取り専用",
+    "tableCaption": "CSV テーブル: {name}",
+    "sortAnnouncement": "{column} で {direction} に並び替えました（{count} 行）",
+    "sortAscending": "昇順",
+    "sortDescending": "降順",
+    "newColumnName": "列 {index}",
+    "contextMenu": {
+      "copyCell": "セルをコピー",
+      "insertRowAbove": "上に行を挿入",
+      "insertRowBelow": "下に行を挿入",
+      "duplicateRow": "行を複製",
+      "deleteRow": "行を削除",
+      "insertColumnLeft": "左に列を挿入",
+      "insertColumnRight": "右に列を挿入",
+      "renameColumn": "列名を変更",
+      "deleteColumn": "列を削除",
+      "sortAsc": "昇順で並び替え",
+      "sortDesc": "降順で並び替え",
+      "clearSort": "並び替えを解除"
+    }
+  },
+  "codeEditor": {
+    "readOnlyBadge": "読み取り専用",
+    "wordWrap": "折り返し",
+    "cursorPosition": "{line} 行、{col} 列",
+    "lineCount": "{count} 行"
   }
 }

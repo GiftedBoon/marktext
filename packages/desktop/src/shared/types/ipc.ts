@@ -326,4 +326,5 @@ export interface BootInfo {
   }
   isUpdatable: boolean
   MARKDOWN_INCLUSIONS: string[]
+  SUPPORTED_DOCUMENT_INCLUSIONS: string[]
 }

@@ -401,7 +401,7 @@
         "listFailed": "无法列出 {path}：{reason}",
         "noEditor": "没有可用于打开文件的编辑器窗口。",
         "connectionCanceled": "服务器设置已更改，连接已取消。",
-        "notMarkdown": "只能打开 Markdown 文件。",
+        "notMarkdown": "不支持打开该格式的文件。",
         "sshConfigFailed": "无法读取 ~/.ssh/config：{reason}"
       }
     }
@@ -1160,5 +1160,54 @@
     "viewImage": "查看图片",
     "copyLink": "复制链接地址",
     "resumed": "已切换到编辑模式，自动保存已恢复。"
+  },
+  "csvEditor": {
+    "delimiter": "分隔符",
+    "delimiters": {
+      "comma": "逗号 (,)",
+      "semicolon": "分号 (;)",
+      "tab": "制表符 (Tab)",
+      "pipe": "竖线 (|)"
+    },
+    "firstRowHeader": "首行为表头",
+    "filterPlaceholder": "筛选行...",
+    "addRow": "行",
+    "addColumn": "列",
+    "applySort": "应用排序到文件",
+    "clearSort": "清除排序",
+    "undo": "撤销",
+    "redo": "重做",
+    "rowsAndCols": "{rows} 行，{cols} 列",
+    "filteredRows": "{visible} / {total} 行",
+    "emptyTitle": "当前 CSV 文件为空。",
+    "emptyReadOnly": "当前 CSV 文件为空（只读模式）。",
+    "createTable": "创建 3×3 表格",
+    "formulaPlaceholder": "单元格内容",
+    "readOnlyBadge": "只读",
+    "tableCaption": "CSV 表格：{name}",
+    "sortAnnouncement": "已按 {column} {direction} 排序，共 {count} 行",
+    "sortAscending": "升序",
+    "sortDescending": "降序",
+    "newColumnName": "列 {index}",
+    "contextMenu": {
+      "copyCell": "复制单元格",
+      "insertRowAbove": "在上方插入行",
+      "insertRowBelow": "在下方插入行",
+      "duplicateRow": "复制当前行",
+      "deleteRow": "删除行",
+      "insertColumnLeft": "在左侧插入列",
+      "insertColumnRight": "在右侧插入列",
+      "renameColumn": "重命名列",
+      "deleteColumn": "删除列",
+      "sortAsc": "升序排列",
+      "sortDesc": "降序排列",
+      "clearSort": "清除排序"
+    }
+  },
+  "codeEditor": {
+    "readOnlyBadge": "只读",
+    "wordWrap": "自动换行",
+    "cursorPosition": "第 {line} 行，第 {col} 列",
+    "lineCount": "共 {count} 行"
   }
 }

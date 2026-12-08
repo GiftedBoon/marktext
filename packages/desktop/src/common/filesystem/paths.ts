@@ -2,24 +2,39 @@ import fs from 'fs'
 import path from 'path'
 import { isFile, isFile2, isSymbolicLink } from './index'
 import { minimatch } from 'minimatch'
+import {
+  MARKDOWN_EXTENSIONS,
+  MARKDOWN_INCLUSIONS,
+  CSV_EXTENSIONS,
+  CSV_INCLUSIONS,
+  CODE_EXTENSIONS,
+  CODE_FILENAMES,
+  SUPPORTED_DOCUMENT_EXTENSIONS,
+  SUPPORTED_DOCUMENT_INCLUSIONS,
+  hasMarkdownExtension,
+  hasCsvExtension,
+  hasCodeExtension,
+  hasSupportedDocumentExtension,
+  getDocumentKind,
+  type DocumentKind
+} from './documentExtensions'
 
-export const MARKDOWN_EXTENSIONS: readonly string[] = Object.freeze([
-  'markdown',
-  'mdown',
-  'mkdn',
-  'md',
-  'mkd',
-  'mdwn',
-  'mdtxt',
-  'mdtext',
-  'mdx',
-  'text',
-  'txt'
-])
-
-export const MARKDOWN_INCLUSIONS: readonly string[] = Object.freeze(
-  MARKDOWN_EXTENSIONS.map((x) => '*.' + x)
-)
+export {
+  MARKDOWN_EXTENSIONS,
+  MARKDOWN_INCLUSIONS,
+  CSV_EXTENSIONS,
+  CSV_INCLUSIONS,
+  CODE_EXTENSIONS,
+  CODE_FILENAMES,
+  SUPPORTED_DOCUMENT_EXTENSIONS,
+  SUPPORTED_DOCUMENT_INCLUSIONS,
+  hasMarkdownExtension,
+  hasCsvExtension,
+  hasCodeExtension,
+  hasSupportedDocumentExtension,
+  getDocumentKind,
+  type DocumentKind
+}
 
 export const IMAGE_EXTENSIONS: readonly string[] = Object.freeze([
   'jpeg',
@@ -98,11 +113,6 @@ export const isDangerousExecutableFile = (filepath: string): boolean => {
   return !!ext && DANGEROUS_EXECUTABLE_EXTENSIONS.includes(ext)
 }
 
-export const hasMarkdownExtension = (filename: string): boolean => {
-  if (!filename || typeof filename !== 'string') return false
-  return MARKDOWN_EXTENSIONS.some((ext) => filename.toLowerCase().endsWith(`.${ext}`))
-}
-
 export const isImageFile = (filepath: string): boolean => {
   const ext = path.extname(filepath).slice(1).toLowerCase()
   return !!ext && IMAGE_EXTENSIONS.includes(ext) && isFile(filepath)
@@ -119,6 +129,33 @@ export const isMarkdownFile = (filepath: string): boolean => {
     return isFile(targetPath) && hasMarkdownExtension(targetPath)
   }
   return hasMarkdownExtension(filepath)
+}
+
+/**
+ * Returns true if the path is a CSV file or symbolic link to one.
+ */
+export const isCsvFile = (filepath: string): boolean => {
+  if (!isFile2(filepath)) return false
+
+  if (isSymbolicLink(filepath)) {
+    const targetPath = path.resolve(path.dirname(filepath), fs.readlinkSync(filepath))
+    return isFile(targetPath) && hasCsvExtension(targetPath)
+  }
+  return hasCsvExtension(filepath)
+}
+
+/**
+ * Returns true if the path is a supported editable document (Markdown or CSV)
+ * or a symbolic link to one.
+ */
+export const isSupportedDocumentFile = (filepath: string): boolean => {
+  if (!isFile2(filepath)) return false
+
+  if (isSymbolicLink(filepath)) {
+    const targetPath = path.resolve(path.dirname(filepath), fs.readlinkSync(filepath))
+    return isFile(targetPath) && hasSupportedDocumentExtension(targetPath)
+  }
+  return hasSupportedDocumentExtension(filepath)
 }
 
 export const isSamePathSync = (

@@ -16,6 +16,7 @@ import { ref, shallowRef, markRaw, watch, onMounted, onBeforeUnmount, nextTick }
 import { useEditorStore } from '@/store/editor'
 import { usePreferencesStore } from '@/store/preferences'
 
+import { isCsvFilename } from '@/util/fileType'
 import { registerSourceViewState, documentViewChanged } from '@/services/documentViewState'
 import {
   findMarkdownHeadingLine,
@@ -92,9 +93,21 @@ const markdownMathMode = () => ({
   texMathDoubleBackslash: texMathDoubleBackslash.value
 })
 
+const isCsvTab = (tab: { filename?: string; pathname?: string } | null | undefined): boolean =>
+  isCsvFilename(tab?.filename || tab?.pathname || '')
+
+const currentEditorMode = () => (isCsvTab(currentTab.value) ? null : markdownMathMode())
+
 watch([texMathDollars, texMathGfm, texMathSingleBackslash, texMathDoubleBackslash], () => {
-  editor.value?.setOption('mode', markdownMathMode())
+  editor.value?.setOption('mode', currentEditorMode())
 })
+
+watch(
+  () => [currentTab.value?.id, currentTab.value?.filename, currentTab.value?.pathname],
+  () => {
+    editor.value?.setOption('mode', currentEditorMode())
+  }
+)
 
 const getMarkdownAndCursor = (cm: CodeMirror.Editor) => {
   let focus = cm.getCursor('head')
@@ -448,7 +461,7 @@ onMounted(() => {
   // CodeMirror's line tree relies on object identity and must not be proxied by Vue.
   const codeMirrorInstance = markRaw(codeMirror(container, codeMirrorConfig))
 
-  codeMirrorInstance.setOption('mode', markdownMathMode())
+  codeMirrorInstance.setOption('mode', currentEditorMode())
 
   codeMirrorInstance.on('contextmenu', (_cm: CodeMirror.Editor, event: Event) => {
     event.preventDefault()

@@ -2,7 +2,7 @@ import path from 'path'
 import fs from 'fs-extra'
 import { app, ipcMain } from 'electron'
 import { rgPath } from '@vscode/ripgrep'
-import { MARKDOWN_INCLUSIONS } from 'common/filesystem/paths'
+import { MARKDOWN_INCLUSIONS, SUPPORTED_DOCUMENT_INCLUSIONS } from 'common/filesystem/paths'
 import type { BootInfo } from '@shared/types/ipc'
 
 const ENV_ALLOWLIST = [
@@ -66,7 +66,8 @@ const buildBootInfo = (): BootInfo => ({
     cwd: process.cwd()
   },
   isUpdatable: computeIsUpdatable(),
-  MARKDOWN_INCLUSIONS: [...MARKDOWN_INCLUSIONS]
+  MARKDOWN_INCLUSIONS: [...MARKDOWN_INCLUSIONS],
+  SUPPORTED_DOCUMENT_INCLUSIONS: [...SUPPORTED_DOCUMENT_INCLUSIONS]
 })
 
 let cached: BootInfo | null = null

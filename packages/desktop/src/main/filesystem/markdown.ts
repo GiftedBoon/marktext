@@ -5,7 +5,10 @@ import log from 'electron-log'
 import iconv from 'iconv-lite'
 import { LINE_ENDING_REG, LF_LINE_ENDING_REG, CRLF_LINE_ENDING_REG } from '../config'
 import { isDirectory2 } from 'common/filesystem'
-import { hasMarkdownExtension, isMarkdownFile } from 'common/filesystem/paths'
+import {
+  hasSupportedDocumentExtension,
+  isSupportedDocumentFile
+} from 'common/filesystem/paths'
 import { normalizeAndResolvePath, writeFile } from '../filesystem'
 import { guessEncoding } from './encoding'
 import { getEncodingName, type Encoding } from 'common/encoding'
@@ -74,7 +77,7 @@ export const normalizeMarkdownPath = (
   pathname: string
 ): { isDir: boolean; path: string } | null => {
   const isDir = isDirectory2(pathname)
-  if (isDir || isMarkdownFile(pathname)) {
+  if (isDir || isSupportedDocumentFile(pathname)) {
     const resolved = normalizeAndResolvePath(pathname)
     if (resolved) {
       return { isDir, path: resolved }
@@ -94,7 +97,7 @@ export const normalizeCliMarkdownPath = (pathname: string) => {
       log.error(err)
       return null
     }
-    if (!hasMarkdownExtension(pathname)) return null
+    if (!hasSupportedDocumentExtension(pathname)) return null
     try {
       if (!statSync(path.dirname(path.resolve(pathname))).isDirectory()) return null
     } catch (parentError) {

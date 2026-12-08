@@ -256,13 +256,20 @@ class QuickOpenCommand {
 
   _getInclusions = (query: string): string[] => {
     // NOTE: This will fail on `foo.m` because we search for `foo.m.md`.
-    if (window.fileUtils.hasMarkdownExtension(query)) {
+    const hasExtension =
+      window.fileUtils.hasSupportedDocumentExtension?.(query) ??
+      window.fileUtils.hasMarkdownExtension(query)
+    if (hasExtension) {
       return [`*${query}`]
     }
 
+    const baseInclusions =
+      window.fileUtils.SUPPORTED_DOCUMENT_INCLUSIONS?.length
+        ? window.fileUtils.SUPPORTED_DOCUMENT_INCLUSIONS
+        : window.fileUtils.MARKDOWN_INCLUSIONS
     const inclusions: string[] = []
-    for (let i = 0; i < window.fileUtils.MARKDOWN_INCLUSIONS.length; ++i) {
-      inclusions[i] = `*${query}` + window.fileUtils.MARKDOWN_INCLUSIONS[i]
+    for (let i = 0; i < baseInclusions.length; ++i) {
+      inclusions[i] = `*${query}` + baseInclusions[i]
     }
     return inclusions
   }

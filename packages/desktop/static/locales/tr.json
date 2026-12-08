@@ -401,7 +401,7 @@
         "listFailed": "{path} listelenemiyor: {reason}",
         "noEditor": "Dosyayı açmak için kullanılabilir bir düzenleyici penceresi yok.",
         "connectionCanceled": "Sunucu ayarları değiştiği için bağlantı iptal edildi.",
-        "notMarkdown": "Yalnızca Markdown dosyaları açılabilir.",
+        "notMarkdown": "Bu dosya türü desteklenmiyor.",
         "sshConfigFailed": "~/.ssh/config okunamadı: {reason}"
       }
     }
@@ -1160,5 +1160,54 @@
     "viewImage": "Görseli Görüntüle",
     "copyLink": "Bağlantı Adresini Kopyala",
     "resumed": "Düzenleme Modu açık. Otomatik kaydetme devam ediyor."
+  },
+  "csvEditor": {
+    "delimiter": "Ayırıcı",
+    "delimiters": {
+      "comma": "Virgül (,)",
+      "semicolon": "Noktalı virgül (;)",
+      "tab": "Sekme",
+      "pipe": "Dikey çizgi (|)"
+    },
+    "firstRowHeader": "Başlık satırı",
+    "filterPlaceholder": "Satırları filtrele...",
+    "addRow": "Satır",
+    "addColumn": "Sütun",
+    "applySort": "Sıralamayı uygula",
+    "clearSort": "Sıralamayı temizle",
+    "undo": "Geri al",
+    "redo": "Yinele",
+    "rowsAndCols": "{rows} satır, {cols} sütun",
+    "filteredRows": "{visible} / {total} satır",
+    "emptyTitle": "Bu CSV dosyası boş.",
+    "emptyReadOnly": "Bu CSV dosyası boş (salt okunur).",
+    "createTable": "3×3 tablo oluştur",
+    "formulaPlaceholder": "Hücre değeri",
+    "readOnlyBadge": "Salt okunur",
+    "tableCaption": "CSV tablosu: {name}",
+    "sortAnnouncement": "{column} sütununa göre {direction} sıralandı, {count} satır",
+    "sortAscending": "artan",
+    "sortDescending": "azalan",
+    "newColumnName": "Sütun {index}",
+    "contextMenu": {
+      "copyCell": "Hücreyi kopyala",
+      "insertRowAbove": "Üste satır ekle",
+      "insertRowBelow": "Alta satır ekle",
+      "duplicateRow": "Satırı çoğalt",
+      "deleteRow": "Satırı sil",
+      "insertColumnLeft": "Sola sütun ekle",
+      "insertColumnRight": "Sağa sütun ekle",
+      "renameColumn": "Sütunu yeniden adlandır",
+      "deleteColumn": "Sütunu sil",
+      "sortAsc": "A → Z sırala",
+      "sortDesc": "Z → A sırala",
+      "clearSort": "Sıralamayı temizle"
+    }
+  },
+  "codeEditor": {
+    "readOnlyBadge": "Salt okunur",
+    "wordWrap": "Sözcük kaydır",
+    "cursorPosition": "St {line}, Süt {col}",
+    "lineCount": "{count} satır"
   }
 }

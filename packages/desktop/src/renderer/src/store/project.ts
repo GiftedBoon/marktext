@@ -1,4 +1,5 @@
 import { computed, nextTick, onScopeDispose, ref, watch } from 'vue'
+import { isSupportedDocumentFilename } from '@/util/fileType'
 import { defineStore } from 'pinia'
 import {
   addFile,
@@ -573,7 +574,7 @@ export const useProjectStore = defineStore('project', () => {
     // input and cannot submit the same edit twice.
     CLEAR_NAME_INPUT_STATE()
 
-    if (type === 'file' && !window.fileUtils.hasMarkdownExtension(name)) {
+    if (type === 'file' && !isSupportedDocumentFilename(name)) {
       name += '.md'
     }
 
