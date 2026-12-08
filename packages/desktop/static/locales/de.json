@@ -401,7 +401,7 @@
         "listFailed": "{path} kann nicht aufgelistet werden: {reason}",
         "noEditor": "Es ist kein Editorfenster zum Öffnen der Datei verfügbar.",
         "connectionCanceled": "Die Verbindung wurde abgebrochen, weil sich die Servereinstellungen geändert haben.",
-        "notMarkdown": "Es können nur Markdown-Dateien geöffnet werden.",
+        "notMarkdown": "Dieser Dateityp wird nicht unterstützt.",
         "sshConfigFailed": "~/.ssh/config konnte nicht gelesen werden: {reason}"
       }
     }
@@ -1160,5 +1160,54 @@
     "viewImage": "Bild anzeigen",
     "copyLink": "Linkadresse kopieren",
     "resumed": "Der Bearbeitungsmodus ist aktiviert. Das automatische Speichern wurde fortgesetzt."
+  },
+  "csvEditor": {
+    "delimiter": "Trennzeichen",
+    "delimiters": {
+      "comma": "Komma (,)",
+      "semicolon": "Semikolon (;)",
+      "tab": "Tabulator",
+      "pipe": "Senkrechtstrich (|)"
+    },
+    "firstRowHeader": "Kopfzeile",
+    "filterPlaceholder": "Zeilen filtern...",
+    "addRow": "Zeile",
+    "addColumn": "Spalte",
+    "applySort": "Sortierung anwenden",
+    "clearSort": "Sortierung aufheben",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "rowsAndCols": "{rows} Zeilen, {cols} Spalten",
+    "filteredRows": "{visible} / {total} Zeilen",
+    "emptyTitle": "Diese CSV-Datei ist leer.",
+    "emptyReadOnly": "Diese CSV-Datei ist leer (schreibgeschützt).",
+    "createTable": "3×3-Tabelle erstellen",
+    "formulaPlaceholder": "Zellenwert",
+    "readOnlyBadge": "Schreibgeschützt",
+    "tableCaption": "CSV-Tabelle: {name}",
+    "sortAnnouncement": "Sortiert nach {column}, {direction}, {count} Zeilen",
+    "sortAscending": "aufsteigend",
+    "sortDescending": "absteigend",
+    "newColumnName": "Spalte {index}",
+    "contextMenu": {
+      "copyCell": "Zelle kopieren",
+      "insertRowAbove": "Zeile oberhalb einfügen",
+      "insertRowBelow": "Zeile unterhalb einfügen",
+      "duplicateRow": "Zeile duplizieren",
+      "deleteRow": "Zeile löschen",
+      "insertColumnLeft": "Spalte links einfügen",
+      "insertColumnRight": "Spalte rechts einfügen",
+      "renameColumn": "Spalte umbenennen",
+      "deleteColumn": "Spalte löschen",
+      "sortAsc": "Aufsteigend sortieren",
+      "sortDesc": "Absteigend sortieren",
+      "clearSort": "Sortierung aufheben"
+    }
+  },
+  "codeEditor": {
+    "readOnlyBadge": "Schreibgeschützt",
+    "wordWrap": "Zeilenumbruch",
+    "cursorPosition": "Z. {line}, Sp. {col}",
+    "lineCount": "{count} Zeilen"
   }
 }

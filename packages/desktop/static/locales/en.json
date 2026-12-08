@@ -401,7 +401,7 @@
         "listFailed": "Cannot list {path}: {reason}",
         "noEditor": "No editor window is available to open the file.",
         "connectionCanceled": "The connection was canceled because the server settings changed.",
-        "notMarkdown": "Only Markdown files can be opened.",
+        "notMarkdown": "This file type is not supported.",
         "sshConfigFailed": "Could not read ~/.ssh/config: {reason}"
       }
     }
@@ -1160,5 +1160,54 @@
     "viewImage": "View Image",
     "copyLink": "Copy Link Address",
     "resumed": "Edit Mode is on. Auto-save has resumed."
+  },
+  "csvEditor": {
+    "delimiter": "Delimiter",
+    "delimiters": {
+      "comma": "Comma (,)",
+      "semicolon": "Semicolon (;)",
+      "tab": "Tab",
+      "pipe": "Pipe (|)"
+    },
+    "firstRowHeader": "Header row",
+    "filterPlaceholder": "Filter rows...",
+    "addRow": "Row",
+    "addColumn": "Column",
+    "applySort": "Apply sort",
+    "clearSort": "Clear sort",
+    "undo": "Undo",
+    "redo": "Redo",
+    "rowsAndCols": "{rows} rows, {cols} cols",
+    "filteredRows": "{visible} / {total} rows",
+    "emptyTitle": "This CSV file is empty.",
+    "emptyReadOnly": "This CSV file is empty (read-only).",
+    "createTable": "Create 3×3 table",
+    "formulaPlaceholder": "Cell value",
+    "readOnlyBadge": "Read-only",
+    "tableCaption": "CSV table: {name}",
+    "sortAnnouncement": "Sorted by {column}, {direction}, {count} rows",
+    "sortAscending": "ascending",
+    "sortDescending": "descending",
+    "newColumnName": "Column {index}",
+    "contextMenu": {
+      "copyCell": "Copy cell",
+      "insertRowAbove": "Insert row above",
+      "insertRowBelow": "Insert row below",
+      "duplicateRow": "Duplicate row",
+      "deleteRow": "Delete row",
+      "insertColumnLeft": "Insert column left",
+      "insertColumnRight": "Insert column right",
+      "renameColumn": "Rename column",
+      "deleteColumn": "Delete column",
+      "sortAsc": "Sort A → Z",
+      "sortDesc": "Sort Z → A",
+      "clearSort": "Clear sort"
+    }
+  },
+  "codeEditor": {
+    "readOnlyBadge": "Read-only",
+    "wordWrap": "Word Wrap",
+    "cursorPosition": "Ln {line}, Col {col}",
+    "lineCount": "{count} lines"
   }
 }

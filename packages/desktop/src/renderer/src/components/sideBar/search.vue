@@ -271,7 +271,9 @@ const search = (): void => {
     noIgnore: searchNoIgnore.value,
     followSymlinks: searchFollowSymlinks.value,
 
-    inclusions: window.fileUtils.MARKDOWN_INCLUSIONS
+    inclusions: window.fileUtils.SUPPORTED_DOCUMENT_INCLUSIONS?.length
+      ? window.fileUtils.SUPPORTED_DOCUMENT_INCLUSIONS
+      : window.fileUtils.MARKDOWN_INCLUSIONS
   })
 
   cancellable

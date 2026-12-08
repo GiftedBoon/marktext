@@ -401,7 +401,7 @@
         "listFailed": "Не удалось получить список {path}: {reason}",
         "noEditor": "Нет доступного окна редактора для открытия файла.",
         "connectionCanceled": "Подключение отменено, так как настройки сервера изменились.",
-        "notMarkdown": "Можно открывать только файлы Markdown.",
+        "notMarkdown": "Этот тип файла не поддерживается.",
         "sshConfigFailed": "Не удалось прочитать ~/.ssh/config: {reason}"
       }
     }
@@ -1160,5 +1160,54 @@
     "viewImage": "Просмотреть изображение",
     "copyLink": "Копировать адрес ссылки",
     "resumed": "Режим редактирования включён. Автосохранение возобновлено."
+  },
+  "csvEditor": {
+    "delimiter": "Разделитель",
+    "delimiters": {
+      "comma": "Запятая (,)",
+      "semicolon": "Точка с запятой (;)",
+      "tab": "Табуляция",
+      "pipe": "Вертикальная черта (|)"
+    },
+    "firstRowHeader": "Строка заголовков",
+    "filterPlaceholder": "Фильтр строк...",
+    "addRow": "Строка",
+    "addColumn": "Столбец",
+    "applySort": "Применить сортировку",
+    "clearSort": "Сбросить сортировку",
+    "undo": "Отменить",
+    "redo": "Повторить",
+    "rowsAndCols": "{rows} строк, {cols} столбцов",
+    "filteredRows": "{visible} / {total} строк",
+    "emptyTitle": "Этот CSV-файл пуст.",
+    "emptyReadOnly": "Этот CSV-файл пуст (только чтение).",
+    "createTable": "Создать таблицу 3×3",
+    "formulaPlaceholder": "Значение ячейки",
+    "readOnlyBadge": "Только чтение",
+    "tableCaption": "Таблица CSV: {name}",
+    "sortAnnouncement": "Отсортировано по {column}, {direction}, {count} строк",
+    "sortAscending": "по возрастанию",
+    "sortDescending": "по убыванию",
+    "newColumnName": "Столбец {index}",
+    "contextMenu": {
+      "copyCell": "Копировать ячейку",
+      "insertRowAbove": "Вставить строку выше",
+      "insertRowBelow": "Вставить строку ниже",
+      "duplicateRow": "Дублировать строку",
+      "deleteRow": "Удалить строку",
+      "insertColumnLeft": "Вставить столбец слева",
+      "insertColumnRight": "Вставить столбец справа",
+      "renameColumn": "Переименовать столбец",
+      "deleteColumn": "Удалить столбец",
+      "sortAsc": "Сортировать А → Я",
+      "sortDesc": "Сортировать Я → А",
+      "clearSort": "Сбросить сортировку"
+    }
+  },
+  "codeEditor": {
+    "readOnlyBadge": "Только чтение",
+    "wordWrap": "Перенос строк",
+    "cursorPosition": "Стр {line}, Стб {col}",
+    "lineCount": "{count} строк"
   }
 }

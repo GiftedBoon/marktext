@@ -70,7 +70,7 @@
         <template #default="{ data }">
           <div
             class="remote-node"
-            :class="{ unsupported: !data.isDirectory && !data.isMarkdown }"
+            :class="{ unsupported: !data.isDirectory && !data.isSupported }"
             :title="data.path"
           >
             <el-icon
@@ -78,6 +78,8 @@
               :size="14"
             >
               <Folder v-if="data.isDirectory" />
+              <Grid v-else-if="data.isCsv" />
+              <EditPen v-else-if="data.isCode" />
               <Document v-else />
             </el-icon>
             <span class="node-name">{{ data.name }}</span>
@@ -114,14 +116,17 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Document, Folder, HomeFilled, Refresh, Right, Star, Top } from '@element-plus/icons-vue'
+import { Document, EditPen, Folder, Grid, HomeFilled, Refresh, Right, Star, Top } from '@element-plus/icons-vue'
 import type { SshRemoteEntry } from '@shared/types/ssh'
+import { isCodeFilename, isCsvFilename, isSupportedDocumentFilename } from '@/util/fileType'
 import { useSshRemoteStore } from '@/store/sshRemote'
 import { promptBookmarkLabel } from './bookmarkPrompt'
 
 interface RemoteTreeNode extends SshRemoteEntry {
   isLeaf: boolean
-  isMarkdown: boolean
+  isSupported: boolean
+  isCsv: boolean
+  isCode: boolean
 }
 
 const TREE_PROPS = { label: 'name', isLeaf: 'isLeaf' }
@@ -144,7 +149,9 @@ watch(
 const toTreeNode = (entry: SshRemoteEntry): RemoteTreeNode => ({
   ...entry,
   isLeaf: !entry.isDirectory,
-  isMarkdown: !entry.isDirectory && window.fileUtils.hasMarkdownExtension(entry.name)
+  isSupported: !entry.isDirectory && isSupportedDocumentFilename(entry.name),
+  isCsv: !entry.isDirectory && isCsvFilename(entry.name),
+  isCode: !entry.isDirectory && isCodeFilename(entry.name)
 })
 
 const loadNode = (
@@ -160,7 +167,7 @@ const loadNode = (
 }
 
 const handleNodeClick = (data: RemoteTreeNode): void => {
-  if (data.isMarkdown) void remoteStore.openFile(data)
+  if (data.isSupported) void remoteStore.openFile(data)
 }
 
 const goToTypedPath = (): void => {

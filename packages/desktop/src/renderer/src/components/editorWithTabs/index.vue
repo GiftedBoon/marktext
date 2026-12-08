@@ -5,16 +5,34 @@
   >
     <tabs v-show="showTabBar" />
     <div class="container">
-      <document-outline />
+      <document-outline v-if="documentKind === 'markdown'" />
       <div class="document-body">
+        <csv-editor
+          v-if="documentKind === 'csv' && !sourceCode"
+          :content="markdown"
+          :tab-id="currentFile?.id ?? ''"
+          :read-only="!!currentFile?.readOnly"
+          :filename="currentFile?.filename ?? ''"
+          :text-direction="textDirection"
+        />
+        <code-editor
+          v-if="documentKind === 'code'"
+          :content="markdown"
+          :tab-id="currentFile?.id ?? ''"
+          :read-only="!!currentFile?.readOnly"
+          :filename="currentFile?.filename ?? ''"
+          :pathname="currentFile?.pathname ?? ''"
+          :text-direction="textDirection"
+        />
         <editor
+          v-if="documentKind === 'markdown'"
           :markdown="markdown"
           :cursor="cursor"
           :text-direction="textDirection"
           :platform="platform"
         />
         <source-code
-          v-if="sourceCode"
+          v-if="sourceCode && documentKind !== 'code'"
           :markdown="markdown"
           :muya-index-cursor="muyaIndexCursor"
           :text-direction="textDirection"
@@ -26,12 +44,17 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useEditorStore } from '@/store/editor'
 import { useLayoutStore } from '@/store/layout'
+import { resolveDocumentKind } from '@/util/fileType'
 import { MIN_EDITOR_WIDTH } from '@/util/editorLayout'
 import { storeToRefs } from 'pinia'
 import DocumentOutline from './outline.vue'
 import Tabs from './tabs.vue'
 import Editor from './editor.vue'
+import CsvEditor from './csvEditor.vue'
+import CodeEditor from './codeEditor.vue'
 import SourceCode from './sourceCode.vue'
 import TabNotifications from './notifications.vue'
 
@@ -47,6 +70,10 @@ defineProps<{
 }>()
 
 const { effectiveSideBarWidth } = storeToRefs(useLayoutStore())
+const { currentFile } = storeToRefs(useEditorStore())
+const documentKind = computed(() =>
+  resolveDocumentKind(currentFile.value?.filename || currentFile.value?.pathname || '')
+)
 </script>
 
 <style scoped>

@@ -10,6 +10,12 @@ import { contextBridge, ipcRenderer, webFrame, webUtils } from 'electron'
 import type { IpcRendererEvent } from 'electron'
 import pathe from 'pathe'
 import { createPlatformPath } from 'common/filesystem/platformPath'
+import {
+  hasMarkdownExtension,
+  hasCsvExtension,
+  hasCodeExtension,
+  hasSupportedDocumentExtension
+} from 'common/filesystem/documentExtensions'
 
 import type {
   IpcInvokeChannels,
@@ -118,25 +124,7 @@ const windowControlAPI = {
     send('mt::menu::popup-application', position)
 }
 
-// Keep pure path predicates synchronous for tab matching without filesystem IPC.
-const MARKDOWN_EXTENSIONS = [
-  'markdown',
-  'mdown',
-  'mkdn',
-  'md',
-  'mkd',
-  'mdwn',
-  'mdtxt',
-  'mdtext',
-  'mdx',
-  'text',
-  'txt'
-] as const
-
-const hasMarkdownExtension = (filename: string): boolean => {
-  if (!filename || typeof filename !== 'string') return false
-  return MARKDOWN_EXTENSIONS.some((ext) => filename.toLowerCase().endsWith(`.${ext}`))
-}
+// Pure path predicates stay synchronous for tab matching without filesystem IPC.
 
 const isChildOfDirectory = (dir: string, child: string): boolean => {
   if (!dir || !child) return false
@@ -181,10 +169,14 @@ const fileUtilsAPI = {
   isExecutable: (p: string) => invoke('mt::fs::is-executable', p),
   isChildOfDirectory,
   hasMarkdownExtension,
+  hasCsvExtension,
+  hasCodeExtension,
+  hasSupportedDocumentExtension,
   isSamePathSync,
   // isImageFile needs an fs.statSync; keep it async via IPC.
   isImageFile: (p: string) => invoke('mt::paths::is-image', p),
-  MARKDOWN_INCLUSIONS: bootInfo?.MARKDOWN_INCLUSIONS || []
+  MARKDOWN_INCLUSIONS: bootInfo?.MARKDOWN_INCLUSIONS || [],
+  SUPPORTED_DOCUMENT_INCLUSIONS: bootInfo?.SUPPORTED_DOCUMENT_INCLUSIONS || []
 }
 
 const commandAPI = {

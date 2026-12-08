@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { app, BrowserWindow, dialog, ipcMain, type IpcMainInvokeEvent } from 'electron'
 import log from 'electron-log'
-import { hasMarkdownExtension } from 'common/filesystem/paths'
+import { hasSupportedDocumentExtension } from 'common/filesystem/paths'
 import type {
   SshConfigHost,
   SshConfigImportResult,
@@ -237,7 +237,7 @@ export const registerSshFeature = ({ userDataPath, getEditorForWebContents }: Ss
   ipcMain.handle('mt::ssh::open-file', async(event, serverId: string, remotePath: string): Promise<SshResult<void>> => {
     const filePath = normalizeRemotePath(remotePath)
     if (!isValidId(serverId) || !filePath) return invalidInput()
-    if (!hasMarkdownExtension(filePath)) return fail('invalid-input', tr('sideBar.remote.errors.notMarkdown'))
+    if (!hasSupportedDocumentExtension(filePath)) return fail('invalid-input', tr('sideBar.remote.errors.notMarkdown'))
     const editor = getEditorForWebContents(event.sender)
     if (!editor) return fail('failed', tr('sideBar.remote.errors.noEditor'))
     const parent = BrowserWindow.fromWebContents(event.sender)

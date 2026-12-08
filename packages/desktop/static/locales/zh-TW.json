@@ -401,7 +401,7 @@
         "listFailed": "無法列出 {path}：{reason}",
         "noEditor": "沒有可用來開啟檔案的編輯器視窗。",
         "connectionCanceled": "伺服器設定已變更，連線已取消。",
-        "notMarkdown": "只能開啟 Markdown 檔案。",
+        "notMarkdown": "不支援開啟此格式的檔案。",
         "sshConfigFailed": "無法讀取 ~/.ssh/config：{reason}"
       }
     }
@@ -1160,5 +1160,54 @@
     "viewImage": "檢視圖片",
     "copyLink": "複製連結位址",
     "resumed": "已切換至編輯模式，自動儲存已恢復。"
+  },
+  "csvEditor": {
+    "delimiter": "分隔符號",
+    "delimiters": {
+      "comma": "逗號 (,)",
+      "semicolon": "分號 (;)",
+      "tab": "定位字元 (Tab)",
+      "pipe": "直線 (|)"
+    },
+    "firstRowHeader": "首列為標題",
+    "filterPlaceholder": "篩選列...",
+    "addRow": "列",
+    "addColumn": "欄",
+    "applySort": "套用排序至檔案",
+    "clearSort": "清除排序",
+    "undo": "復原",
+    "redo": "重做",
+    "rowsAndCols": "{rows} 列，{cols} 欄",
+    "filteredRows": "{visible} / {total} 列",
+    "emptyTitle": "此 CSV 檔案為空。",
+    "emptyReadOnly": "此 CSV 檔案為空（唯讀模式）。",
+    "createTable": "建立 3×3 表格",
+    "formulaPlaceholder": "儲存格內容",
+    "readOnlyBadge": "唯讀",
+    "tableCaption": "CSV 表格：{name}",
+    "sortAnnouncement": "已依 {column} {direction} 排序，共 {count} 列",
+    "sortAscending": "遞增",
+    "sortDescending": "遞減",
+    "newColumnName": "欄 {index}",
+    "contextMenu": {
+      "copyCell": "複製儲存格",
+      "insertRowAbove": "在上方插入列",
+      "insertRowBelow": "在下方插入列",
+      "duplicateRow": "複製目前列",
+      "deleteRow": "刪除列",
+      "insertColumnLeft": "在左側插入欄",
+      "insertColumnRight": "在右側插入欄",
+      "renameColumn": "重新命名欄",
+      "deleteColumn": "刪除欄",
+      "sortAsc": "遞增排序",
+      "sortDesc": "遞減排序",
+      "clearSort": "清除排序"
+    }
+  },
+  "codeEditor": {
+    "readOnlyBadge": "唯讀",
+    "wordWrap": "自動換行",
+    "cursorPosition": "第 {line} 列，第 {col} 欄",
+    "lineCount": "共 {count} 列"
   }
 }

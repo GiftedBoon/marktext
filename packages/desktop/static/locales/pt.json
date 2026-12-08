@@ -401,7 +401,7 @@
         "listFailed": "Não foi possível listar {path}: {reason}",
         "noEditor": "Nenhuma janela do editor está disponível para abrir o arquivo.",
         "connectionCanceled": "A conexão foi cancelada porque as configurações do servidor mudaram.",
-        "notMarkdown": "Somente arquivos Markdown podem ser abertos.",
+        "notMarkdown": "Este tipo de arquivo não é suportado.",
         "sshConfigFailed": "Não foi possível ler ~/.ssh/config: {reason}"
       }
     }
@@ -1160,5 +1160,54 @@
     "viewImage": "Ver imagem",
     "copyLink": "Copiar endereço do link",
     "resumed": "O modo de edição está ativado. O salvamento automático foi retomado."
+  },
+  "csvEditor": {
+    "delimiter": "Delimitador",
+    "delimiters": {
+      "comma": "Vírgula (,)",
+      "semicolon": "Ponto e vírgula (;)",
+      "tab": "Tabulação",
+      "pipe": "Barra vertical (|)"
+    },
+    "firstRowHeader": "Linha de cabeçalho",
+    "filterPlaceholder": "Filtrar linhas...",
+    "addRow": "Linha",
+    "addColumn": "Coluna",
+    "applySort": "Aplicar ordenação",
+    "clearSort": "Limpar ordenação",
+    "undo": "Desfazer",
+    "redo": "Refazer",
+    "rowsAndCols": "{rows} linhas, {cols} colunas",
+    "filteredRows": "{visible} / {total} linhas",
+    "emptyTitle": "Este arquivo CSV está vazio.",
+    "emptyReadOnly": "Este arquivo CSV está vazio (somente leitura).",
+    "createTable": "Criar tabela 3×3",
+    "formulaPlaceholder": "Valor da célula",
+    "readOnlyBadge": "Somente leitura",
+    "tableCaption": "Tabela CSV: {name}",
+    "sortAnnouncement": "Ordenado por {column}, {direction}, {count} linhas",
+    "sortAscending": "crescente",
+    "sortDescending": "decrescente",
+    "newColumnName": "Coluna {index}",
+    "contextMenu": {
+      "copyCell": "Copiar célula",
+      "insertRowAbove": "Inserir linha acima",
+      "insertRowBelow": "Inserir linha abaixo",
+      "duplicateRow": "Duplicar linha",
+      "deleteRow": "Excluir linha",
+      "insertColumnLeft": "Inserir coluna à esquerda",
+      "insertColumnRight": "Inserir coluna à direita",
+      "renameColumn": "Renomear coluna",
+      "deleteColumn": "Excluir coluna",
+      "sortAsc": "Ordenar A → Z",
+      "sortDesc": "Ordenar Z → A",
+      "clearSort": "Limpar ordenação"
+    }
+  },
+  "codeEditor": {
+    "readOnlyBadge": "Somente leitura",
+    "wordWrap": "Quebra de linha",
+    "cursorPosition": "Ln {line}, Col {col}",
+    "lineCount": "{count} linhas"
   }
 }

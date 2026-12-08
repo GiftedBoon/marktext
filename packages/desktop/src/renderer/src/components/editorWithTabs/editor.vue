@@ -74,6 +74,7 @@
 </template>
 
 <script setup lang="ts">
+import { resolveDocumentKind } from '@/util/fileType'
 import { registerRenderedViewState, documentViewChanged } from '@/services/documentViewState'
 
 import {
@@ -1507,6 +1508,9 @@ interface FileChangePayload {
 }
 
 const handleFileChange = (payload: unknown) => {
+  const activeName = currentFile.value?.filename || currentFile.value?.pathname || ''
+  // Ignore the synchronous switch event emitted while Vue is unmounting Muya for non-Markdown tabs.
+  if (resolveDocumentKind(activeName) !== 'markdown') return
   revealingAnchor = false
   const {
     id,

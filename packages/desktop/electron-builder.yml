@@ -117,6 +117,12 @@ fileAssociations:
     mimeType: text/markdown
     role: Editor
     icon: icons/md.ico
+  - ext: csv
+    name: CSV
+    description: Comma-separated values document
+    mimeType: text/csv
+    role: Editor
+    icon: icons/md.ico
 win:
   executableName: marktext
   artifactName: 'marktext-win-${arch}-${version}.${ext}'
@@ -164,6 +170,7 @@ linux:
   category: 'Office;TextEditor;Utility'
   mimeTypes:
     - 'text/markdown'
+    - 'text/csv'
   icon: 'static/icon.png'
   desktop:
     entry:
@@ -194,6 +201,9 @@ linux:
     - ext: 'mdtext'
       name: 'Markdown'
       description: 'Markdown document'
+    - ext: 'csv'
+      name: 'CSV'
+      description: 'Comma-separated values document'
 # Setting `depends` replaces electron-builder's default list, so the defaults are
 # repeated here. The last two entries are added: Electron links libasound.so.2
 # and libgbm.so.1, and without them a minimal system installs the package but

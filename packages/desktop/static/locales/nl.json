@@ -401,7 +401,7 @@
         "listFailed": "Kan {path} niet weergeven: {reason}",
         "noEditor": "Er is geen editorvenster beschikbaar om het bestand te openen.",
         "connectionCanceled": "De verbinding is geannuleerd omdat de serverinstellingen zijn gewijzigd.",
-        "notMarkdown": "Alleen Markdown-bestanden kunnen worden geopend.",
+        "notMarkdown": "Dit bestandstype wordt niet ondersteund.",
         "sshConfigFailed": "Kan ~/.ssh/config niet lezen: {reason}"
       }
     }
@@ -1160,5 +1160,54 @@
     "viewImage": "Afbeelding bekijken",
     "copyLink": "Linkadres kopiëren",
     "resumed": "De bewerkingsmodus is ingeschakeld. Automatisch opslaan is hervat."
+  },
+  "csvEditor": {
+    "delimiter": "Scheidingsteken",
+    "delimiters": {
+      "comma": "Komma (,)",
+      "semicolon": "Puntkomma (;)",
+      "tab": "Tab",
+      "pipe": "Verticale streep (|)"
+    },
+    "firstRowHeader": "Koprij",
+    "filterPlaceholder": "Rijen filteren...",
+    "addRow": "Rij",
+    "addColumn": "Kolom",
+    "applySort": "Sortering toepassen",
+    "clearSort": "Sortering wissen",
+    "undo": "Ongedaan maken",
+    "redo": "Opnieuw",
+    "rowsAndCols": "{rows} rijen, {cols} kolommen",
+    "filteredRows": "{visible} / {total} rijen",
+    "emptyTitle": "Dit CSV-bestand is leeg.",
+    "emptyReadOnly": "Dit CSV-bestand is leeg (alleen-lezen).",
+    "createTable": "3×3-tabel maken",
+    "formulaPlaceholder": "Celwaarde",
+    "readOnlyBadge": "Alleen-lezen",
+    "tableCaption": "CSV-tabel: {name}",
+    "sortAnnouncement": "Gesorteerd op {column}, {direction}, {count} rijen",
+    "sortAscending": "oplopend",
+    "sortDescending": "aflopend",
+    "newColumnName": "Kolom {index}",
+    "contextMenu": {
+      "copyCell": "Cel kopiëren",
+      "insertRowAbove": "Rij erboven invoegen",
+      "insertRowBelow": "Rij eronder invoegen",
+      "duplicateRow": "Rij dupliceren",
+      "deleteRow": "Rij verwijderen",
+      "insertColumnLeft": "Kolom links invoegen",
+      "insertColumnRight": "Kolom rechts invoegen",
+      "renameColumn": "Kolom hernoemen",
+      "deleteColumn": "Kolom verwijderen",
+      "sortAsc": "Sorteren A → Z",
+      "sortDesc": "Sorteren Z → A",
+      "clearSort": "Sortering wissen"
+    }
+  },
+  "codeEditor": {
+    "readOnlyBadge": "Alleen-lezen",
+    "wordWrap": "Regelomloop",
+    "cursorPosition": "Rg {line}, Kol {col}",
+    "lineCount": "{count} regels"
   }
 }

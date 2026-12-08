@@ -14,9 +14,12 @@ import {
 import log from 'electron-log'
 import { isDirectory, isFile } from 'common/filesystem'
 import {
+  CODE_EXTENSIONS,
+  CSV_EXTENSIONS,
   MARKDOWN_EXTENSIONS,
+  SUPPORTED_DOCUMENT_EXTENSIONS,
   isDangerousExecutableFile,
-  isMarkdownFile
+  isSupportedDocumentFile
 } from 'common/filesystem/paths'
 import { checkUpdates, userSetting } from './marktext'
 import { COMMANDS } from '../../commands'
@@ -318,7 +321,7 @@ ipcMain.on('mt::window::drop', async(e, fileList: string[]) => {
     return
   }
   for (const file of fileList) {
-    if (isMarkdownFile(file)) {
+    if (isSupportedDocumentFile(file)) {
       openFileOrFolder(win, file)
       continue
     }
@@ -397,7 +400,7 @@ ipcMain.on('mt::format-link-click', async(e, { data, dirname, readOnly }: Format
 
   const { pathname, anchor } = resolveLocalLinkTarget(urlCandidate, dirname ?? '')
   if (pathname) {
-    if (isMarkdownFile(pathname)) {
+    if (isSupportedDocumentFile(pathname)) {
       const innerWin = BrowserWindow.fromWebContents(e.sender)
       if (innerWin) {
         openFileOrFolder(innerWin, pathname, { anchor, readOnly })
@@ -506,8 +509,20 @@ export const openFile = async(win: BrowserWindow | null): Promise<void> => {
     properties: ['openFile', 'multiSelections'],
     filters: [
       {
+        name: 'Supported documents',
+        extensions: [...SUPPORTED_DOCUMENT_EXTENSIONS]
+      },
+      {
         name: 'Markdown document',
         extensions: [...MARKDOWN_EXTENSIONS]
+      },
+      {
+        name: 'CSV document',
+        extensions: [...CSV_EXTENSIONS]
+      },
+      {
+        name: 'Code & Config',
+        extensions: [...CODE_EXTENSIONS]
       }
     ]
   })

@@ -401,7 +401,7 @@
         "listFailed": "{path}의 목록을 가져올 수 없습니다: {reason}",
         "noEditor": "파일을 열 수 있는 편집기 창이 없습니다.",
         "connectionCanceled": "서버 설정이 변경되어 연결이 취소되었습니다.",
-        "notMarkdown": "Markdown 파일만 열 수 있습니다.",
+        "notMarkdown": "이 파일 형식은 지원되지 않습니다.",
         "sshConfigFailed": "~/.ssh/config를 읽을 수 없습니다: {reason}"
       }
     }
@@ -1160,5 +1160,54 @@
     "viewImage": "이미지 보기",
     "copyLink": "링크 주소 복사",
     "resumed": "편집 모드가 켜졌습니다. 자동 저장이 재개되었습니다."
+  },
+  "csvEditor": {
+    "delimiter": "구분 기호",
+    "delimiters": {
+      "comma": "쉼표 (,)",
+      "semicolon": "세미콜론 (;)",
+      "tab": "탭",
+      "pipe": "파이프 (|)"
+    },
+    "firstRowHeader": "첫 행을 헤더로 사용",
+    "filterPlaceholder": "행 필터링...",
+    "addRow": "행 추가",
+    "addColumn": "열 추가",
+    "applySort": "정렬 적용",
+    "clearSort": "정렬 해제",
+    "undo": "실행 취소",
+    "redo": "다시 실행",
+    "rowsAndCols": "{rows}행, {cols}열",
+    "filteredRows": "{visible} / {total}행",
+    "emptyTitle": "이 CSV 파일은 비어 있습니다.",
+    "emptyReadOnly": "이 CSV 파일은 비어 있습니다 (읽기 전용).",
+    "createTable": "3×3 표 만들기",
+    "formulaPlaceholder": "셀 값",
+    "readOnlyBadge": "읽기 전용",
+    "tableCaption": "CSV 표: {name}",
+    "sortAnnouncement": "{column} 기준 {direction} 정렬됨, {count}행",
+    "sortAscending": "오름차순",
+    "sortDescending": "내림차순",
+    "newColumnName": "열 {index}",
+    "contextMenu": {
+      "copyCell": "셀 복사",
+      "insertRowAbove": "위에 행 삽입",
+      "insertRowBelow": "아래에 행 삽입",
+      "duplicateRow": "행 복제",
+      "deleteRow": "행 삭제",
+      "insertColumnLeft": "왼쪽에 열 삽입",
+      "insertColumnRight": "오른쪽에 열 삽입",
+      "renameColumn": "열 이름 바꾸기",
+      "deleteColumn": "열 삭제",
+      "sortAsc": "오름차순 정렬",
+      "sortDesc": "내림차순 정렬",
+      "clearSort": "정렬 해제"
+    }
+  },
+  "codeEditor": {
+    "readOnlyBadge": "읽기 전용",
+    "wordWrap": "자동 줄 바꿈",
+    "cursorPosition": "{line}행, {col}열",
+    "lineCount": "{count}행"
   }
 }
